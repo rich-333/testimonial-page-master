@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap");
 *, *::after, *::before {
   box-sizing: border-box;
+  font-size: 16px;
 }
 
 body {
@@ -8,6 +9,76 @@ body {
   padding: 0;
   background-color: #FAFAF9;
   font-family: "Sora", sans-serif;
+}
+
+.main .section {
+  padding: 40px 10px;
+  display: flex;
+  flex-direction: column;
+}
+.main .section .review__star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F5C044;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 50%;
+  color: yellow;
+}
+.main .section .review__h1 {
+  font-size: 2.25rem;
+  margin: 15px 0 1px 0;
+  color: #18181B;
+}
+.main .section .review__p {
+  font-size: 1.25rem;
+  color: #52525A;
+  line-height: 1.75;
+  margin-top: 12px;
+}
+.main .section .review .ul {
+  list-style: none;
+  margin: 30px 0 10px;
+  padding: 0;
+  color: #52525A;
+  font-size: 0.875rem;
+}
+.main .section .review .ul .li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+.main .section .review .ul .li__done {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.main .section .comment {
+  background-color: #FFFFFF;
+  margin: 30px 0;
+  padding: 30px 45px;
+  border-radius: 10px;
+}
+.main .section .comment__value {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.main .section .comment__star {
+  width: 24px;
+  height: 24px;
+  color: #F5C044;
+}
+.main .section .comment__name {
+  display: block;
+  margin: 15px 0 12px;
+  font-weight: 600;
+}
+.main .section .comment__content {
+  color: #52525A;
 }
 
 /*# sourceMappingURL=main.css.map */

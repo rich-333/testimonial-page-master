@@ -4,6 +4,7 @@
 
 *, *::after, *::before {
     box-sizing: border-box;
+    font-size: 16px;
 }
 
 body {
@@ -11,4 +12,88 @@ body {
     padding: 0;
     background-color: $color-background;
     font-family: $font-primary;
+}
+
+.main {
+    .section {
+        padding: 40px 10px;
+        display: flex;
+        flex-direction: column;
+
+        .review {
+            &__star {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: $color-yellow;
+                width: 48px;
+                height: 48px;
+                padding: 8px;
+                border-radius: 50%;
+                color: yellow;
+            }
+
+            &__h1 {
+                font-size: 2.25rem;
+                margin: 15px 0 1px 0;
+                color: $color-black;
+            }
+
+            &__p {
+                font-size: 1.25rem;
+                color: $color-dark-gray;
+                line-height: 1.75;
+                margin-top: 12px;
+            }
+
+            .ul {
+                list-style: none;
+                margin: 30px 0 10px;
+                padding: 0;
+                color: $color-dark-gray;
+                font-size: 0.875rem;
+                .li{
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin: 15px 0;
+
+                    &__done {
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                    }
+                }
+            }
+        }
+
+        .comment {
+            background-color: $color-white;
+            margin: 30px 0;
+            padding: 30px 45px;
+            border-radius: 10px;
+
+            &__value {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+            }
+
+            &__star {
+                width: 24px;
+                height: 24px;
+                color: $color-yellow;
+            }
+
+            &__name {
+                display: block;
+                margin: 15px 0 12px;
+                font-weight: 600;
+            }
+
+            &__content {
+                color: $color-dark-gray;
+            }
+        }
+    }
 }
