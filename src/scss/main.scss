@@ -2,6 +2,18 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
 
+$break-points: (
+    "tablet": 1024px,
+    "desktop": 1280px
+);
+
+@mixin respond-to($size) {
+    $break-points: map-get($break-points, $size);
+    @media (min-width: $break-points) {
+        @content;
+    }
+}
+
 *, *::after, *::before {
     box-sizing: border-box;
     font-size: 16px;
@@ -48,7 +60,7 @@ body {
 
             .ul {
                 list-style: none;
-                margin: 30px 0 10px;
+                margin: 30px 0;
                 padding: 0;
                 color: $color-dark-gray;
                 font-size: 0.875rem;
@@ -65,35 +77,85 @@ body {
                     }
                 }
             }
+
+            @include respond-to("desktop") {
+                flex: 1;
+            }
         }
 
-        .comment {
-            background-color: $color-white;
-            margin: 30px 0;
-            padding: 30px 45px;
-            border-radius: 10px;
+        &__comment {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            .comment {
+                background-color: $color-white;
+                padding: 30px 35px;
+                border-radius: 10px;
 
-            &__value {
-                display: flex;
+                &__value {
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+                }
+
+                &__star {
+                    width: 24px;
+                    height: 24px;
+                    color: $color-yellow;
+                }
+
+                &__name {
+                    display: block;
+                    margin: 15px 0 12px;
+                    font-weight: 600;
+                }
+
+                &__content {
+                    color: $color-dark-gray;
+                    line-height: 1.7;
+                }
+
+                @include respond-to("tablet") {
+                    width: 350px;
+                }
+
+            }
+
+            .first__comment {
+                @include respond-to("tablet") {
+                    margin-left: 180px;
+                }
+
+                @include respond-to("desktop") {
+                    margin-left: 230px;
+                    
+                }
+            }
+
+            .second__comment {
+                @include respond-to("tablet") {
+                    margin-right: 180px;
+                }
+
+                @include respond-to("desktop") {
+                    margin-right: 230px;
+                    
+                }
+            }
+
+            @include respond-to("tablet") {
                 align-items: center;
-                gap: 18px;
             }
 
-            &__star {
-                width: 24px;
-                height: 24px;
-                color: $color-yellow;
+            @include respond-to("desktop") {
+                flex: 1;
             }
+        }
 
-            &__name {
-                display: block;
-                margin: 15px 0 12px;
-                font-weight: 600;
-            }
-
-            &__content {
-                color: $color-dark-gray;
-            }
+        @include respond-to("desktop") {
+            display: flex;
+            flex-direction: row;
+            padding: 130px 65px;
         }
     }
 }
